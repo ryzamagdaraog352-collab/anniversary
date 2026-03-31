@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 100px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+.letter, .gift {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.flower {
+  position: absolute;
+  top: -50px;
+  font-size: 24px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Anniversary ❤️</h1>
+
+  <button onclick="openLetter()">Open Letter 💌</button>
+
+  <div class="letter" id="letter">
+    <p>
+      heyyy babyy/asawa ko again happyyy happyyy 1st anniversary actually talaga hindi sya naging madali satin lalo na kada ganto natin ay nag aaway tayo ng malala pero thankful ako kasi feel na feel ko pagmamahal mo lalo na sa panahon na mahirap na ako intindihin, nag message na ko basahin mo nalang yun dagdag lang to gusto ko rin sabihin na salamat kasi andyan ka palagi sakin patawad sa mga nagawa ko lahat sa 11 months natin sobrang hirap ko man intindihin mahal na mahal parin kita ayaw talaga kita mawala pero may nagawa em na kasalanan aayosin ko lahat loveeee para sayo , para sakin at para sating dalawa iloveeeeyouuuuuusoooomuchhhh HAPPYYY HAPPPYYYY ANNIVERSARYYY BABYY ENJOYYY AND ALSO CONGRATSSS SO PROUD OF YOU LAGI 💕<br><br>
+      mahal na mahal kita mwaappsss❤️
+    </p>
+    <button onclick="showGift()">Open Gift 🎁</button>
+  </div>
+
+  <div class="gift" id="gift">
+    <h2>Surprise!! 🎁</h2>
+    <p>I love you forever 🌸💖</p>
+  </div>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+function showGift() {
+  document.getElementById("gift").style.display = "block";
+  createFlowers();
+}
+
+function createFlowers() {
+  for (let i = 0; i < 20; i++) {
+    let flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(flower);
+  }
+}
+</script>
+
+</body>
+</html>
